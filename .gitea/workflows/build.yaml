@@ -1,0 +1,17 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  package-and-deploy:
+    uses: Public-Actions/docker-build-and-publish/.gitea/workflows/build.yml@release/1.0.6
+    secrets: inherit
+    with:
+      docker_org: ${{ secrets.DR_REGISTRY }}
+      build_context: ./
+      build_file: ./Dockerfile
+      build_arg_repository: ${{ secrets.DR_DOCKERIO_PULL_PROXY }}
