@@ -14,4 +14,4 @@ jobs:
       docker_org: ${{ secrets.DR_REGISTRY }}
       build_context: ./
       build_file: ./Dockerfile
-      build_arg_repository: ${{ secrets.DR_DOCKERIO_PULL_PROXY }}
+      build_arg_repository: "ghcr.io"
